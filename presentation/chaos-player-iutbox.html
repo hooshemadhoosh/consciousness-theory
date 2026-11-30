@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نمایشگر — راهنمای سادهٔ نظریهٔ آشوب (BBC)</title>
+<style>
+  @font-face {
+    font-family: 'Arad';
+    src: url('https://hooshemadhoosh.github.io/consciousness-theory/assets/fonts/Arad-VF.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  :root { --teal: #0f766e; --teal-bright: #14b8a6; --ink: #1f2937; --muted: #6b7280; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #f4f6f6; color: var(--ink);
+    font-family: 'Arad', Tahoma, sans-serif;
+  }
+  header {
+    background: var(--teal); color: #fff; padding: 18px 20px;
+  }
+  header h1 { margin: 0; font-size: 20px; font-weight: 800; }
+  header p { margin: 6px 0 0; font-size: 14px; opacity: .92; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
+  .player-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: #000; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0,0,0,.18);
+  }
+  .player-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sub-overlay {
+    position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%);
+    max-width: 88%; text-align: center; pointer-events: none; z-index: 5;
+    display: none;
+  }
+  .sub-overlay.on { display: block; }
+  .sub-overlay span {
+    display: inline-block;
+    font-family: 'Arad', Tahoma, sans-serif;
+    font-size: clamp(17px, 2.6vw, 24px); font-weight: 700; line-height: 1.9;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9);
+    background: rgba(0,0,0,.45); border-radius: 8px; padding: 2px 14px 6px;
+    border-bottom: 3px solid var(--teal-bright);
+  }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin-top: 14px;
+  }
+  button, a.btn {
+    font-family: 'Arad', Tahoma, sans-serif; font-size: 15px; font-weight: 700;
+    border: 2px solid var(--teal); border-radius: 999px; padding: 8px 18px;
+    background: #fff; color: var(--teal); cursor: pointer; text-decoration: none;
+    display: inline-block;
+  }
+  button.on { background: var(--teal); color: #fff; }
+  button:hover, a.btn:hover { background: #e6f4f2; }
+  button.on:hover { background: #0d6a63; }
+  .meta { color: var(--muted); font-size: 13.5px; line-height: 1.9; margin-top: 16px; }
+  .meta a { color: var(--teal); }
+  .note {
+    margin-top: 14px; background: #e6f4f2; border-right: 4px solid var(--teal);
+    border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.9;
+  }
+  h2 { font-size: 17px; margin: 26px 0 8px; }
+  .transcript { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 6px 0; }
+  .cue {
+    padding: 9px 16px; cursor: pointer; line-height: 1.9; font-size: 15px;
+    border-bottom: 1px solid #f0f0f0; display: flex; gap: 12px; align-items: baseline;
+  }
+  .cue:last-child { border-bottom: none; }
+  .cue:hover { background: #f0fdfa; }
+  .cue.active { background: #ccfbf1; border-right: 4px solid var(--teal-bright); }
+  .cue time { color: var(--teal); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <h1>راهنمای سادهٔ نظریهٔ آشوب — BBC World Service</h1>
+  <p>پخش از IUTBox با زیرنویس فارسی (Soft Sub) — فونت آراد، تم Teal</p>
+</header>
+<main>
+  <div class="player-wrap" id="playerWrap">
+    <video id="vid" controls preload="metadata" playsinline
+      src="https://iutbox.iut.ac.ir/public.php/dav/files/DyiQrbXgGGQpQ9F"></video>
+    <div class="sub-overlay on" id="subOverlay"><span id="subText"></span></div>
+  </div>
+  <div class="controls">
+    <button id="subToggle" class="on" type="button">زیرنویس فارسی: روشن</button>
+    <button id="restartBtn" type="button">پخش از ابتدا</button>
+  </div>
+  <div class="controls">
+    <a class="btn" href="https://iutbox.iut.ac.ir/index.php/s/DyiQrbXgGGQpQ9F/download">دانلود ویدیو (با زیرنویس فارسی)</a>
+    <a class="btn" href="https://iutbox.iut.ac.ir/index.php/s/CnfzRykoZa9Bdtt/download">دانلود زیرنویس فارسی (VTT)</a>
+    <a class="btn" href="https://iutbox.iut.ac.ir/index.php/s/yGtmKK8PjRSWAjZ/download">دانلود زیرنویس انگلیسی (VTT)</a>
+  </div>
+  <p class="meta">
+    ویدیو: «A simple guide to chaos theory» — BBC World Service، ۵:۱۰، 720p —
+    <a href="https://www.youtube.com/watch?v=r_ahZOgPTsk" target="_blank" rel="noopener">مشاهده در یوتیوب</a><br>
+    زیرنویس: ترجمهٔ فارسی متن گفتار ویدیو (۴۹ قطعه) با زمان‌بندی واقعی زیرنویس انگلیسی یوتیوب. زیرنویس روی ویدیو سوزانده نشده و با دکمه بالا خاموش/روشن می‌شود؛ تراک فارسی داخل خود فایل ویدیو هم هست.
+  </p>
+  <div class="note">
+    ویدیو از IUTBox پخش می‌شود، پس بدون یوتیوب هم باز می‌شود. زمان‌بندی زیرنویس‌ها از روی زیرنویس آمادهٔ انگلیسی یوتیوب گرفته شده و دقیق است.
+  </div>
+  <h2>متن کامل زیرنویس — برای پرش، روی هر جمله بزنید</h2>
+  <div class="transcript" id="transcript"></div>
+</main>
+<script>
+const CUES = [{"start":0.34,"end":3.38,"text":"تصور کنید، سال ۱۹۰۵ است."},{"start":3.44,"end":7.69,"text":"روزی ساعت برج شهر برن در سوئیس کمی عقب می‌ماند."},{"start":7.72,"end":10.05,"text":"دقیق‌تر بگویم، دو دقیقه عقب است."},{"start":10.08,"end":17.04,"text":"به همین دلیل مردی که نزدیک برج زندگی می‌کند، مثل همیشه سر وقت برای رفتن به سر کار بیدار نمی‌شود."},{"start":17.08,"end":20.05,"text":"وقتی متوجه اشتباه می‌شود، کمی دستپاچه می‌شود."},{"start":20.08,"end":24.29,"text":"کمی بیشتر طول می‌کشد تا لباس بپوشد، قهوه‌ای بنوشد و از خانه بیرون برود."},{"start":24.32,"end":28.61,"text":"پنج دقیقه دیرتر از معمول از خانه بیرون می‌زند. دارد از خیابان رد می‌شود."},{"start":28.64,"end":34.61,"text":"در همین حال، یک بانکدار سوار ماشین نویش می‌شود، بی‌آنکه بداند ترمزش مشکل دارد."},{"start":34.64,"end":38.88,"text":"مرد ما از خیابان رد می‌شود و ماشین را نمی‌بیند."},{"start":38.92,"end":41.36,"text":"ماشین به او می‌زند و او می‌میرد."},{"start":41.4,"end":45.37,"text":"این مرد کسی نیست جز آلبرت اینشتین."},{"start":45.44,"end":51.29,"text":"همان سال اینشتین قرار بود چهار اثر منتشر کند که پایهٔ فیزیک مدرن شدند."},{"start":51.32,"end":59.32,"text":"نوآوری‌هایی مثل GPS، صفحهٔ تلویزیون و نیمه‌رساناهایی که ساخت لپ‌تاپ را ممکن کردند، هرگز به وجود نمی‌آیند."},{"start":59.36,"end":66.15,"text":"کامپیوتر، لپ‌تاپ و موبایلی که همین حالا این ویدیو را روی آن می‌بینید، هرگز ساخته نمی‌شوند."},{"start":66.2,"end":67.86,"text":"و این ویدیو هم... اصلاً وجود ندارد."},{"start":67.96,"end":78.22,"text":"این زنجیرهٔ اتفاق‌ها نمونه‌ای است از چیزی که به آن اثر پروانه‌ای (butterfly effect) می‌گویند، یکی از جلوه‌های نظریهٔ آشوب (Chaos Theory)."},{"start":78.28,"end":83.61,"text":"برای قرن‌ها، جهان با قوانین آیزاک نیوتن و فیزیک کلاسیک توضیح داده می‌شد."},{"start":83.64,"end":90.97,"text":"بر اساس این قوانین، اگر وضعیت کنونی یک جسم را بدانیم، می‌توانیم رفتار آینده‌اش را با سهولت نسبی پیش‌بینی کنیم."},{"start":91.0,"end":98.16,"text":"نظریهٔ آشوب این دیدگاه جبرگرایانه را به چالش می‌کشد: دیگر همه‌چیز قابل پیش‌بینی نیست و همه‌چیز مثل ساعت کار نمی‌کند."},{"start":98.2,"end":105.64,"text":"از قرن نوزدهم، ریاضی‌دان‌ها این ایده را مطرح کردند که نمی‌توان همهٔ پدیده‌ها را با قوانین نیوتنی پیش‌بینی کرد."},{"start":105.68,"end":111.6,"text":"اما یک هواشناس به نام ادوارد لورنز نظریهٔ آشوب را به پدیده‌ای دیدنی تبدیل کرد."},{"start":111.64,"end":118.64,"text":"همه‌چیز در سال ۱۹۶۱ شروع شد، وقتی او روی یک مدل ریاضی برای پیش‌بینی آب‌وهوا کار می‌کرد."},{"start":118.68,"end":125.84,"text":"لورنز داده‌هایی مثل دما، رطوبت، فشار و جهت باد را وارد کامپیوترش کرد."},{"start":125.88,"end":133.16,"text":"کامپیوترش نموداری می‌کشید که نشان می‌داد آب‌وهوا چگونه خواهد بود؛ نه همیشه دقیق، ولی خیلی نزدیک به واقعیت."},{"start":133.2,"end":136.53,"text":"یک صبح، لورنز تصمیم گرفت چند نتیجه را بررسی کند."},{"start":136.56,"end":142.36,"text":"کامپیوتر را متوقف کرد و برای صرفه‌جویی در وقت، اعداد را خودش وارد کرد و رفت قهوه‌ای بگیرد."},{"start":142.4,"end":146.71,"text":"وقتی برگشت، نمودار به شکل باورنکردنی با نمودار اول فرق داشت."},{"start":146.76,"end":153.84,"text":"در ابتدا خیلی شبیه بود، اما در میانه مسیر کاملاً متفاوتی نشان داد."},{"start":153.88,"end":156.32,"text":"متعجب شد و اعداد را بررسی کرد."},{"start":156.36,"end":162.49,"text":"دید عددی که وارد کرده بود، سه‌دهم کمتر از عددی بود که کامپیوتر استفاده کرده بود."},{"start":162.52,"end":172.64,"text":"این تفاوت که مسیر را این‌قدر تغییر داد، معادل یک ذرهٔ غبار روی برج ایفل است، یا یک پَر کمتر در وزن یک اردک."},{"start":172.68,"end":184.63,"text":"لورنز نتیجه گرفت این آزمایش یک مورد خاص نبود؛ سامانه‌های دیگری هم هستند که در آن‌ها تفاوت‌های کوچک، در طول زمان تغییرات عظیمی می‌سازند و همه‌چیز را غیرقابل پیش‌بینی جلوه می‌دهند..."},{"start":184.68,"end":193.36,"text":"...که بال‌زدن یک پروانه در برزیل می‌تواند، در تئوری، آن‌قدر آشفتگی ایجاد کند که گردبادی در تگزاس به راه بیندازد."},{"start":193.4,"end":203.4,"text":"با اینکه درک خوبی از نحوهٔ کار جهان داریم، هیچ اندازه‌گیری‌ای نیست که بتواند موقعیت و سرعت دقیق هر اتم جهان را مشخص کند."},{"start":203.44,"end":211.39,"text":"و همین «نادرستی» در محاسبات ما پیش‌بینی را دشوار می‌کند؛ یکی از دلایلی که پیش‌بینی بلندمدت غیرممکن است."},{"start":211.44,"end":214.12,"text":"اما آشوب با بی‌نظمی یکی نیست."},{"start":214.16,"end":221.63,"text":"با اینکه آشوب پیش‌بینی را دشوار می‌کند، جهان تصادفی نیست و علت‌ها همچنان به معلول‌ها می‌رسند."},{"start":221.68,"end":228.96,"text":"و هرقدر هم که آشفته به نظر برسد، یک سامانه همیشه به سمت نقطهٔ معینی در مسیرش حرکت می‌کند."},{"start":229.0,"end":238.86,"text":"برای مثال، در محاسباتی که لورنز در مدلش استفاده کرد، مسیر الگویی ساخت که شبیه بال‌های پروانه بود."},{"start":238.96,"end":242.4,"text":"فهمیدن این الگوهای آشوب کاربردهای عملی دارد."},{"start":242.44,"end":252.84,"text":"در بازار سهام به ما یادآوری می‌کند که یک نوسان کوچک می‌تواند بحرانی در بازار ایجاد کند — و به همین دلیل است که نمی‌توانیم از پیش‌بینی صحبت کنیم، بلکه از احتمالات حرف می‌زنیم."},{"start":252.88,"end":259.6,"text":"در بدن انسان، به ما کمک می‌کند رفتار آشوبناک قلبی با آریتمی قلبی را درک کنیم."},{"start":259.64,"end":265.0,"text":"حتی در رفتار انسانی هم می‌توان از اثر پروانه‌ای برای تحلیل پدیده‌های اجتماعی استفاده کرد."},{"start":265.07,"end":270.45,"text":"برای مثال، اینکه چطور ترول‌کردن در شبکه‌های اجتماعی می‌تواند با یک کامنت منفی شروع شود."},{"start":272.04,"end":275.6,"text":"جهان ما همچنان از قوانین علت و معلول پیروی می‌کند."},{"start":275.99,"end":277.96,"text":"خورشید همچنان هر صبح طلوع خواهد کرد."},{"start":278.67,"end":280.75,"text":"هواپیماهایی که می‌سازیم همچنان پرواز خواهند کرد."},{"start":282.15,"end":288.25,"text":"در نهایت، نظریهٔ آشوب عنصر عدم قطعیت را وارد خوانش ما از جهان می‌کند."},{"start":289.66,"end":292.5,"text":"و حد دانش ما را نشان می‌دهد."}];
+const video = document.getElementById('vid');
+let subsOn = true;
+let currentIdx = -1;
+const overlay = document.getElementById('subOverlay');
+const subText = document.getElementById('subText');
+const toggleBtn = document.getElementById('subToggle');
+
+function fmt(s) {
+  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+const listEl = document.getElementById('transcript');
+CUES.forEach((c, i) => {
+  const row = document.createElement('div');
+  row.className = 'cue'; row.id = 'cue-' + i;
+  const t = document.createElement('time'); t.textContent = fmt(c.start);
+  const s = document.createElement('span'); s.textContent = c.text;
+  row.appendChild(t); row.appendChild(s);
+  row.addEventListener('click', () => { video.currentTime = c.start; video.play(); });
+  listEl.appendChild(row);
+});
+
+toggleBtn.addEventListener('click', () => {
+  subsOn = !subsOn;
+  toggleBtn.classList.toggle('on', subsOn);
+  toggleBtn.textContent = 'زیرنویس فارسی: ' + (subsOn ? 'روشن' : 'خاموش');
+  if (!subsOn) { overlay.classList.remove('on'); }
+});
+document.getElementById('restartBtn').addEventListener('click', () => {
+  video.currentTime = 0; video.play();
+});
+
+function tick() {
+  const t = video.currentTime;
+  let idx = -1;
+  for (let i = 0; i < CUES.length; i++) {
+    if (t >= CUES[i].start && t < CUES[i].end) { idx = i; break; }
+  }
+  if (idx !== currentIdx) {
+    if (currentIdx >= 0) {
+      const prev = document.getElementById('cue-' + currentIdx);
+      if (prev) prev.classList.remove('active');
+    }
+    currentIdx = idx;
+    if (idx >= 0) {
+      const row = document.getElementById('cue-' + idx);
+      if (row) row.classList.add('active');
+      subText.textContent = CUES[idx].text;
+    }
+  }
+  if (subsOn && idx >= 0) overlay.classList.add('on');
+  else overlay.classList.remove('on');
+}
+video.addEventListener('timeupdate', tick);
+setInterval(tick, 200);
+</script>
+</body>
+</html>
