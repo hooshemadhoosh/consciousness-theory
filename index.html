@@ -57,6 +57,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<link rel="stylesheet" href="assets/player.css" />
 <style>
 /* Arad (فونت آراد) — خود میزبان (self-hosted)، مجوز SIL OFL 1.1 */
 @font-face{font-family:"Arad";src:url("assets/fonts/Arad-VF.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
@@ -813,6 +814,9 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     <a href="#notes" aria-label="فهرست یادداشت‌ها" title="فهرست یادداشت‌ها">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
     </a>
+    <a href="#podcastSec" aria-label="پادکست یادداشت‌ها" title="پادکست یادداشت‌ها">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5z"/></svg>
+    </a>
     <a href="#decisions" aria-label="تصمیم‌های باز" title="تصمیم‌های باز">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l2 2 4-4"/><path d="M3 7l2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
     </a>
@@ -839,6 +843,14 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 
   <main class="notes" id="notes" aria-label="فهرست یادداشت‌ها"></main>
   <p class="empty" id="emptyState" hidden>متنی با این محور هنوز در مجموعه نیست.</p>
+
+  <!-- بخش پادکست: قسمت‌ها از assets/podcasts.js خوانده می‌شوند و
+       پخش‌کنندهٔ هر قسمت را assets/player.js همین‌جا می‌سازد. -->
+  <section class="podcast-sec" id="podcastSec" aria-label="پادکست یادداشت‌ها">
+    <h2>پادکست یادداشت‌ها</h2>
+    <p class="podcast-sub">گفت‌وگوی دو نفره دربارهٔ هر یادداشت؛ برای شنیدن به جای خواندن. هر قسمت فصل‌بندی دارد و از همان‌جا که رها شده ادامه پیدا می‌کند.</p>
+    <div class="podcast-list" id="podcastHome"></div>
+  </section>
 
   <details id="decisions">
     <summary>تصمیم‌های باز و شیوهٔ کار <span class="chev" aria-hidden="true">▾</span></summary>
@@ -894,8 +906,10 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 </div>
 
 <script src="assets/notes.js"></script>
+<script src="assets/podcasts.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="assets/mdx.js"></script>
+<script src="assets/player.js"></script>
 <script>
 (function(){
   /* ---------- ساخت فهرست و پالایش از assets/notes.js؛ برای یادداشت تازه فقط همان فایل ویرایش می‌شود ---------- */
@@ -960,6 +974,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   }
   selectEl.addEventListener('change', function(){ apply(selectEl.value); });
   apply('all');
+
+  /* ---------- بخش پادکست خانه از دادهٔ assets/podcasts.js ساخته می‌شود ---------- */
+  if(window.PodcastPlayer){
+    window.PodcastPlayer.mountHome(document.getElementById('podcastHome'));
+  }
 
   /* ---------- پنهان‌شدن نوار آیکونی هنگام اسکرول رو به پایین ---------- */
   var bar = document.getElementById('iconbar');
@@ -1095,6 +1114,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         '<h1>' + esc(meta.title) + '</h1>' +
         (meta.lede ? '<p class="subtitle">' + esc(meta.lede) + '</p>' : '') +
         (metaItems.length ? '<div class="meta">' + metaItems.map(function(x){ return '<span>' + boldLabel(x) + '</span>'; }).join('') + '</div>' : '') +
+        '<div data-podcast-slot></div>' +
         (meta.hero ? '<figure>' + heroImg(meta, 'hero-img') + (meta.heroCaption ? '<figcaption>' + esc(meta.heroCaption) + '</figcaption>' : '') + '</figure>' : '') +
         '</header>' +
         '<main class="article" id="articleBody"></main>' +
@@ -1108,6 +1128,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         '<h1>' + esc(meta.title) + '</h1>' +
         (meta.lede ? '<p class="lede">' + esc(meta.lede) + '</p>' : '') +
         (metaItems.length ? '<div class="meta">' + metaItems.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+        '<div data-podcast-slot></div>' +
         (meta.hero ? '<figure class="hero">' + heroImg(meta) + (meta.heroCaption ? '<figcaption>' + esc(meta.heroCaption) + '</figcaption>' : '') + '</figure>' : '') +
         tocSlot +
         '</header>' +
@@ -1125,6 +1146,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       '<h1>' + esc(meta.title) + '</h1>' +
       (meta.lede ? '<p class="lede">' + esc(meta.lede) + '</p>' : '') +
       (meta.status ? '<div class="status-note">' + boldPrefix(meta.status) + '</div>' : '') +
+      '<div data-podcast-slot></div>' +
       '</div>' +
       (meta.hero ? '<div class="wide"><figure class="hero">' + heroImg(meta) + (meta.heroCaption ? '<figcaption>' + esc(meta.heroCaption) + '</figcaption>' : '') + '</figure></div>' : '') +
       '</header>' +
@@ -1281,6 +1303,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     Array.prototype.forEach.call(articleRoot.querySelectorAll('[data-lab]'), function(el){
       initLab(el, parsed.labs[+el.getAttribute('data-lab')]);
     });
+    /* پخش‌کنندهٔ پادکست همین یادداشت، زیر سربرگ مقاله؛ اگر برای این
+       یادداشت قسمتی در assets/podcasts.js نیست، جای آن خالی می‌ماند. */
+    if(window.PodcastPlayer){
+      window.PodcastPlayer.mountArticle(articleRoot.querySelector('[data-podcast-slot]'), slug);
+    }
     document.title = (note ? note.badge + ' — ' : '') + (meta.title || '');
     /* شنوندهٔ مستقیم روی خود دکمهٔ فهرست: مستقل از handler سند و روتر */
     var tocBtn = articleRoot.querySelector('button[data-action="toc"]');
@@ -1296,6 +1323,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   }
 
   function showArticle(slug){
+    if(window.PodcastPlayer) window.PodcastPlayer.pauseAll();
     currentView = 'article';
     currentSlug = slug;
     homeView.hidden = true;
@@ -1316,6 +1344,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   }
 
   function showHome(){
+    if(window.PodcastPlayer) window.PodcastPlayer.pauseAll();
     currentView = 'home';
     currentSlug = null;
     articleView.hidden = true;
